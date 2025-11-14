@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Unique E-Commerce Portal</title>
+
+    <!-- ================= CSS INSIDE HTML ================= -->
+    <style>
+        body {
+            font-family: Poppins, sans-serif;
+            margin: 0;
+            background: #f7f7f7;
+        }
+
+        #navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: #0D1A3B;
+            color: white;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #F2C029;
+        }
+
+        .menu {
+            list-style: none;
+            display: flex;
+        }
+
+        .menu li {
+            margin: 0 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .menu li:hover {
+            color: #F2C029;
+        }
+
+        .page {
+            display: none;
+            padding: 120px 40px;
+        }
+
+        .show {
+            display: block;
+        }
+
+        h1 {
+            color: #0D1A3B;
+        }
+
+        .product-grid, .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .product-item, .wishlist-item {
+            padding: 20px;
+            background: white;
+            box-shadow: 0 0 8px #ccc;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .order-card {
+            background: white;
+            padding: 20px;
+            width: 350px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 10px #bbb;
+            border-radius: 10px;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .status.shipped {
+            color: orange;
+        }
+
+        .status.delivered {
+            color: green;
+        }
+
+        .review-box {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            width: 500px;
+            border-radius: 10px;
+            box-shadow: 0 0 8px #ccc;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            width: 350px;
+        }
+
+        input, select, textarea {
+            margin-bottom: 10px;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 12px;
+            background: #0D1A3B;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #F2C029;
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= NAV BAR ================= -->
+<nav id="navbar">
+    <div class="logo">ShopLux</div>
+    <ul class="menu">
+        <li onclick="showPage('home')">Home</li>
+        <li onclick="showPage('products')">Products</li>
+        <li onclick="showPage('wishlist')">Wishlist</li>
+        <li onclick="showPage('orders')">Orders</li>
+        <li onclick="showPage('reviews')">Reviews</li>
+        <li onclick="showPage('support')">Customer Care</li>
+        <li onclick="showPage('report')">Report</li>
+        <li onclick="showPage('login')">Login</li>
+    </ul>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="page show">
+    <h1>Welcome to ShopLux</h1>
+    <p>Your premium online marketplace.</p>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="page">
+    <h1>Featured Products</h1>
+    <div class="product-grid">
+        <div class="product-item">Product 1</div>
+        <div class="product-item">Product 2</div>
+        <div class="product-item">Product 3</div>
+    </div>
+</section>
+
+<!-- WISHLIST -->
+<section id="wishlist" class="page">
+    <h1>Your Wishlist</h1>
+    <div class="wishlist-grid">
+        <div class="wishlist-item">Wishlist Item 1</div>
+        <div class="wishlist-item">Wishlist Item 2</div>
+    </div>
+</section>
+
+<!-- ORDERS -->
+<section id="orders" class="page">
+    <h1>Your Orders</h1>
+    <div class="order-card">
+        <h3>Noise Smart Watch</h3>
+        <p>Status: <span class="status shipped">Shipped</span></p>
+        <button>Track Order</button>
+    </div>
+    <div class="order-card">
+        <h3>Wireless Earbuds</h3>
+        <p>Status: <span class="status delivered">Delivered</span></p>
+        <button>Track Order</button>
+    </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="page">
+    <h1>Product Reviews</h1>
+    <div class="review-box">
+        ⭐⭐⭐⭐☆
+        <p>Great product! Fast delivery and excellent quality.</p>
+    </div>
+    <div class="review-box">
+        ⭐⭐⭐⭐⭐
+        <p>Worth the money. Highly recommended.</p>
+    </div>
+</section>
+
+<!-- SUPPORT -->
+<section id="support" class="page">
+    <h1>Customer Support</h1>
+    <form>
+        <label>Issue Type</label>
+        <select>
+            <option>Order Issue</option>
+            <option>Payment Issue</option>
+            <option>Return Request</option>
+        </select>
+
+        <label>Description</label>
+        <textarea placeholder="Describe your issue"></textarea>
+
+        <button type="submit">Submit Ticket</button>
+    </form>
+</section>
+
+<!-- REPORT -->
+<section id="report" class="page">
+    <h1>Report an Issue</h1>
+    <form>
+        <label>Reason</label>
+        <select>
+            <option>Fake Product</option>
+            <option>Abusive Review</option>
+            <option>Seller Fraud</option>
+        </select>
+
+        <label>Description</label>
+        <textarea></textarea>
+
+        <button type="submit">Report</button>
+    </form>
+</section>
+
+<!-- LOGIN -->
+<section id="login" class="page">
+    <h1>Login</h1>
+    <form id="loginForm">
+        <input type="text" id="loginUser" placeholder="Email or Username">
+        <input type="password" id="loginPass" placeholder="Password">
+        <button type="submit">Login</button>
+    </form>
+
+    <p>Don't have an account?
+        <a href="#" onclick="showPage('register')">Register Here</a>
+    </p>
+</section>
+
+<!-- REGISTER -->
+<section id="register" class="page">
+    <h1>Create Account</h1>
+    <form id="regForm">
+        <input type="text" id="name" placeholder="Full Name">
+        <input type="text" id="username" placeholder="Username">
+        <input type="email" id="email" placeholder="Email">
+        <input type="text" id="mobile" placeholder="Mobile Number">
+        <input type="password" id="password" placeholder="Password">
+        <input type="password" id="confirmPass" placeholder="Confirm Password">
+
+        <button type="submit">Register</button>
+    </form>
+</section>
+
+
+<!-- ================= JAVASCRIPT INSIDE HTML ================= -->
+<script>
+/* ---------- PAGE SWITCHING ---------- */
+function showPage(pageId) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("show"));
+    document.getElementById(pageId).classList.add("show");
+}
+
+/* ---------- REGISTRATION VALIDATION ---------- */
+document.getElementById("regForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let username = document.getElementById("username").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let mobile = document.getElementById("mobile").value.trim();
+    let pass = document.getElementById("password").value;
+    let cpass = document.getElementById("confirmPass").value;
+
+    let nameReg = /^[A-Za-z ]{3,40}$/;
+    let userReg = /^[A-Za-z][A-Za-z0-9_]{4,19}$/;
+    let emailReg = /^[\w._%+-]+@[\w.-]+\.[A-Za-z]{2,6}$/;
+    let mobileReg = /^[6-9][0-9]{9}$/;
+    let passReg = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+
+    if (!nameReg.test(name)) return alert("Invalid Name");
+    if (!userReg.test(username)) return alert("Username must be 5–20 chars and cannot start with number.");
+    if (!emailReg.test(email)) return alert("Invalid Email");
+    if (!mobileReg.test(mobile)) return alert("Invalid Mobile Number");
+    if (!passReg.test(pass)) return alert("Password must contain uppercase, lowercase, number & special char.");
+    if (pass !== cpass) return alert("Passwords do not match");
+
+    if (pass.includes(username) || pass.includes(name.split(" ")[0])) {
+        return alert("Password cannot contain your name or username.");
+    }
+
+    alert("Registration Successful!");
+    showPage("login");
+});
+
+/* ---------- LOGIN VALIDATION ---------- */
+let failedAttempts = 0;
+
+document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let user = document.getElementById("loginUser").value.trim();
+    let pass = document.getElementById("loginPass").value;
+
+    if (user === "" || pass === "") {
+        alert("Both fields are required!");
+        return;
+    }
+
+    failedAttempts++;
+
+    if (failedAttempts >= 3) {
+        alert("Hint: Check CapsLock or try your registered email.");
+    }
+
+    if (failedAttempts >= 5) {
+        alert("Account temporarily locked due to too many failed attempts.");
+        return;
+    }
+
+    alert("Login Successful!");
+    showPage("home");
+});
+</script>
+
+</body>
+</html>
